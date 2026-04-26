@@ -259,15 +259,15 @@ function showRecordsScreen() {
     const list = document.getElementById('records-list');
 
     if (records.length === 0) {
-        list.innerHTML = '<div class="no-records">НЕТ РЕКОРДОВ</div>';
+        list.innerHTML = '<div class="no-records">NO RECORDS YET</div>';
     } else {
         const medals = ['🥇', '🥈', '🥉', '4.', '5.'];
         list.innerHTML = records.map((r, i) => `
             <div class="record-item">
                 <span class="record-rank">${medals[i]}</span>
-                <span class="record-score">${r.score} ОЧК</span>
+                <span class="record-score">${r.score} PTS</span>
                 <span class="record-time">${formatTime(r.time)}</span>
-                <span class="record-moves">${r.moves} ХОД</span>
+                <span class="record-moves">${r.moves} MOV</span>
             </div>
         `).join('');
     }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,64 +10,64 @@
 </head>
 <body>
 
-    <!-- Главный экран -->
+    <!-- Main Screen -->
     <div id="screen-main" class="screen active">
         <div class="title">MEMORY<br>CARDS</div>
-        <div class="subtitle">🐾 ЖИВОТНЫЕ 🐾</div>
-        <button class="btn btn-primary" id="btn-play">▶ ИГРАТЬ</button>
-        <button class="btn btn-secondary" id="btn-records">🏆 РЕКОРДЫ</button>
+        <div class="subtitle">🐾 ANIMALS 🐾</div>
+        <button class="btn btn-primary" id="btn-play">▶ PLAY</button>
+        <button class="btn btn-secondary" id="btn-records">🏆 RECORDS</button>
     </div>
 
-    <!-- Игровой экран -->
+    <!-- Game Screen -->
     <div id="screen-game" class="screen">
         <div class="hud">
             <div class="hud-item">
-                <div class="hud-label">ВРЕМЯ</div>
+                <div class="hud-label">TIME</div>
                 <div class="hud-value" id="timer">00:00</div>
             </div>
             <div class="hud-item">
-                <div class="hud-label">ОЧКИ</div>
+                <div class="hud-label">SCORE</div>
                 <div class="hud-value" id="score">0</div>
             </div>
             <div class="hud-item">
-                <div class="hud-label">ХОДЫ</div>
+                <div class="hud-label">MOVES</div>
                 <div class="hud-value" id="moves">0</div>
             </div>
         </div>
         <div id="board" class="board"></div>
-        <button class="btn btn-secondary btn-small" id="btn-restart">↺ ЗАНОВО</button>
+        <button class="btn btn-secondary btn-small" id="btn-restart">↺ RESTART</button>
     </div>
 
-    <!-- Экран победы -->
+    <!-- Win Screen -->
     <div id="screen-win" class="screen">
-        <div class="win-title">🎉 ПОБЕДА! 🎉</div>
+        <div class="win-title">🎉 YOU WIN! 🎉</div>
         <div class="win-stats">
             <div class="stat-row">
-                <span class="stat-label">ОЧКИ</span>
+                <span class="stat-label">SCORE</span>
                 <span class="stat-value" id="final-score">0</span>
             </div>
             <div class="stat-row">
-                <span class="stat-label">ВРЕМЯ</span>
+                <span class="stat-label">TIME</span>
                 <span class="stat-value" id="final-time">00:00</span>
             </div>
             <div class="stat-row">
-                <span class="stat-label">ХОДЫ</span>
+                <span class="stat-label">MOVES</span>
                 <span class="stat-value" id="final-moves">0</span>
             </div>
             <div class="stat-row" id="bonus-row">
-                <span class="stat-label">БОНУС</span>
+                <span class="stat-label">BONUS</span>
                 <span class="stat-value bonus-value" id="final-bonus">+0</span>
             </div>
         </div>
-        <button class="btn btn-primary" id="btn-play-again">▶ ЕЩЁ РАЗ</button>
-        <button class="btn btn-secondary" id="btn-win-records">🏆 РЕКОРДЫ</button>
+        <button class="btn btn-primary" id="btn-play-again">▶ PLAY AGAIN</button>
+        <button class="btn btn-secondary" id="btn-win-records">🏆 RECORDS</button>
     </div>
 
-    <!-- Экран рекордов -->
+    <!-- Records Screen -->
     <div id="screen-records" class="screen">
-        <div class="records-title">🏆 РЕКОРДЫ</div>
+        <div class="records-title">🏆 RECORDS</div>
         <div id="records-list" class="records-list"></div>
-        <button class="btn btn-secondary" id="btn-back">← НАЗАД</button>
+        <button class="btn btn-secondary" id="btn-back">← BACK</button>
     </div>
 
     <script src="game.js"></script>

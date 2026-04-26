@@ -5,13 +5,13 @@
 }
 
 :root {
-    --bg:      #1a1a2e;
-    --surface: #16213e;
-    --accent:  #e94560;
-    --text:    #eaeaea;
-    --matched: #0f9b58;
-    --card-back: #0f3460;
-    --shadow-accent: #7a0020;
+    --bg:           #1a1a2e;
+    --surface:      #16213e;
+    --accent:       #e94560;
+    --text:         #eaeaea;
+    --matched:      #0f9b58;
+    --card-back:    #0f3460;
+    --shadow-accent:#7a0020;
 }
 
 body {
@@ -22,7 +22,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    padding: 30px 16px;
+    padding: clamp(16px, 4vw, 30px) clamp(12px, 4vw, 20px);
     overflow-y: auto;
 }
 
@@ -31,7 +31,7 @@ body {
     display: none;
     flex-direction: column;
     align-items: center;
-    gap: 24px;
+    gap: clamp(14px, 3vw, 24px);
     width: 100%;
     max-width: 560px;
 }
@@ -42,29 +42,32 @@ body {
 
 /* ─── Main screen ─── */
 .title {
-    font-size: 2.4rem;
+    font-size: clamp(1.1rem, 7vw, 2.4rem);
     color: var(--accent);
     text-align: center;
-    line-height: 1.5;
+    line-height: 1.6;
     text-shadow: 4px 4px 0 var(--shadow-accent);
     animation: blink 2.5s infinite;
 }
 
 .subtitle {
-    font-size: 0.65rem;
-    letter-spacing: 4px;
+    font-size: clamp(0.4rem, 1.8vw, 0.65rem);
+    letter-spacing: clamp(2px, 1vw, 4px);
     color: #aaa;
+    text-align: center;
 }
 
 /* ─── Buttons ─── */
 .btn {
     font-family: 'Press Start 2P', monospace;
-    padding: 14px 30px;
-    font-size: 0.75rem;
+    padding: clamp(10px, 2.5vw, 14px) clamp(18px, 5vw, 30px);
+    font-size: clamp(0.55rem, 2vw, 0.75rem);
     border: none;
     cursor: pointer;
     letter-spacing: 1px;
     transition: transform 0.08s, box-shadow 0.08s;
+    width: clamp(180px, 60vw, 260px);
+    text-align: center;
 }
 
 .btn:active {
@@ -97,23 +100,26 @@ body {
 }
 
 .btn-small {
-    font-size: 0.6rem;
-    padding: 10px 20px;
+    font-size: clamp(0.45rem, 1.5vw, 0.6rem);
+    padding: clamp(8px, 2vw, 10px) clamp(14px, 3vw, 20px);
+    width: auto;
 }
 
 /* ─── HUD ─── */
 .hud {
     display: flex;
-    gap: 0;
     background: var(--surface);
     border: 2px solid #333;
     box-shadow: 4px 4px 0 #000;
     overflow: hidden;
+    width: 100%;
+    max-width: 460px;
 }
 
 .hud-item {
+    flex: 1;
     text-align: center;
-    padding: 10px 20px;
+    padding: clamp(8px, 2vw, 10px) clamp(8px, 3vw, 20px);
     border-right: 2px solid #333;
 }
 .hud-item:last-child {
@@ -121,29 +127,31 @@ body {
 }
 
 .hud-label {
-    font-size: 0.38rem;
+    font-size: clamp(0.28rem, 1vw, 0.38rem);
     color: #666;
     letter-spacing: 2px;
     margin-bottom: 6px;
 }
 
 .hud-value {
-    font-size: 0.8rem;
+    font-size: clamp(0.55rem, 2.5vw, 0.8rem);
     color: var(--accent);
 }
 
 /* ─── Board ─── */
 .board {
     display: grid;
-    grid-template-columns: repeat(5, 90px);
-    grid-template-rows: repeat(4, 90px);
-    gap: 10px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: clamp(5px, 1.5vw, 10px);
+    width: 100%;
+    max-width: 520px;
+    padding: 0 2px;
 }
 
 /* ─── Card ─── */
 .card {
-    width: 90px;
-    height: 90px;
+    width: 100%;
+    aspect-ratio: 1 / 1;
     cursor: pointer;
     perspective: 700px;
 }
@@ -175,12 +183,11 @@ body {
 /* Рубашка */
 .card-back {
     background: var(--card-back);
-    background-image:
-        radial-gradient(circle, #1a5080 1px, transparent 1px);
+    background-image: radial-gradient(circle, #1a5080 1px, transparent 1px);
     background-size: 12px 12px;
-    box-shadow: 4px 4px 0 #000;
+    box-shadow: 3px 3px 0 #000;
     border: 2px solid #1a5080;
-    font-size: 1.6rem;
+    font-size: clamp(1rem, 4vw, 1.6rem);
     color: #2a7ab0;
 }
 
@@ -188,31 +195,29 @@ body {
 .card-front {
     transform: rotateY(180deg);
     background: #0d1b36;
-    box-shadow: 4px 4px 0 #000;
+    box-shadow: 3px 3px 0 #000;
     border: 2px solid #333;
-    font-size: 2.2rem;
+    font-size: clamp(1.4rem, 5.5vw, 2.2rem);
 }
 
 /* Найдена пара */
 .card.matched .card-front {
     background: #061d10;
     border-color: var(--matched);
-    box-shadow: 4px 4px 0 #053d1f, 0 0 14px var(--matched);
+    box-shadow: 3px 3px 0 #053d1f, 0 0 12px var(--matched);
 }
 
-/* Анимация bounce на matched */
 .card.matched {
     animation: cardBounce 0.45s ease;
 }
 
-/* Анимация shake на mismatch */
 .card.shake {
     animation: cardShake 0.42s ease;
 }
 
 /* ─── Win screen ─── */
 .win-title {
-    font-size: 1.2rem;
+    font-size: clamp(0.8rem, 4vw, 1.2rem);
     color: var(--accent);
     text-shadow: 3px 3px 0 var(--shadow-accent);
     text-align: center;
@@ -223,28 +228,29 @@ body {
     background: var(--surface);
     border: 2px solid #333;
     box-shadow: 4px 4px 0 #000;
-    padding: 20px 28px;
+    padding: clamp(14px, 4vw, 20px) clamp(16px, 5vw, 28px);
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    min-width: 280px;
+    gap: clamp(10px, 3vw, 16px);
+    width: 100%;
+    max-width: 360px;
 }
 
 .stat-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 24px;
+    gap: 16px;
 }
 
 .stat-label {
-    font-size: 0.48rem;
+    font-size: clamp(0.38rem, 1.5vw, 0.48rem);
     color: #777;
     letter-spacing: 2px;
 }
 
 .stat-value {
-    font-size: 0.7rem;
+    font-size: clamp(0.55rem, 2vw, 0.7rem);
     color: var(--text);
 }
 
@@ -261,7 +267,7 @@ body {
 
 /* ─── Records screen ─── */
 .records-title {
-    font-size: 1rem;
+    font-size: clamp(0.7rem, 3vw, 1rem);
     color: var(--accent);
     text-shadow: 3px 3px 0 var(--shadow-accent);
 }
@@ -270,47 +276,31 @@ body {
     background: var(--surface);
     border: 2px solid #333;
     box-shadow: 4px 4px 0 #000;
-    padding: 16px 24px;
-    min-width: 320px;
+    padding: clamp(12px, 3vw, 16px) clamp(14px, 4vw, 24px);
+    width: 100%;
+    max-width: 400px;
     min-height: 100px;
 }
 
 .record-item {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 10px 0;
+    gap: clamp(8px, 2vw, 12px);
+    padding: clamp(8px, 2vw, 10px) 0;
     border-bottom: 1px solid #2a2a3e;
-    font-size: 0.5rem;
+    font-size: clamp(0.38rem, 1.5vw, 0.5rem);
 }
 .record-item:last-child {
     border-bottom: none;
 }
 
-.record-rank {
-    color: var(--accent);
-    width: 24px;
-    flex-shrink: 0;
-}
-.record-score {
-    flex: 1;
-    color: #ffd700;
-}
-.record-time {
-    color: #888;
-    width: 56px;
-    text-align: right;
-    flex-shrink: 0;
-}
-.record-moves {
-    color: #555;
-    width: 56px;
-    text-align: right;
-    flex-shrink: 0;
-}
+.record-rank  { color: var(--accent); width: 24px; flex-shrink: 0; }
+.record-score { flex: 1; color: #ffd700; }
+.record-time  { color: #888; width: 52px; text-align: right; flex-shrink: 0; }
+.record-moves { color: #555; width: 52px; text-align: right; flex-shrink: 0; }
 
 .no-records {
-    font-size: 0.5rem;
+    font-size: clamp(0.38rem, 1.5vw, 0.5rem);
     color: #444;
     text-align: center;
     padding: 24px 0;
@@ -337,4 +327,27 @@ body {
     35%      { transform: translateX(7px); }
     55%      { transform: translateX(-5px); }
     75%      { transform: translateX(5px); }
+}
+
+/* ─── Media Queries ─── */
+
+/* Планшет */
+@media (max-width: 560px) {
+    .hud-label { letter-spacing: 1px; }
+    .board { max-width: 100%; }
+}
+
+/* Мобильный */
+@media (max-width: 400px) {
+    .title { text-shadow: 3px 3px 0 var(--shadow-accent); }
+    .card-back { background-size: 8px 8px; }
+    .btn { width: 100%; max-width: 280px; }
+    .win-stats { max-width: 100%; }
+    .records-list { max-width: 100%; }
+}
+
+/* Очень маленький экран */
+@media (max-width: 320px) {
+    .hud-item { padding: 8px 6px; }
+    .record-moves { display: none; }
 }
