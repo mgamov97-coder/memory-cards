@@ -13,8 +13,33 @@
     <!-- Main Screen -->
     <div id="screen-main" class="screen active">
         <div class="title">MEMORY<br>CARDS</div>
-        <div class="subtitle">🐾 ANIMALS 🐾</div>
-        <button class="btn btn-primary" id="btn-play">▶ PLAY</button>
+
+        <div class="select-group">
+            <div class="select-label">— THEME —</div>
+            <div class="select-options" id="theme-select">
+                <button class="sel-btn active" data-value="animals">🐾 ANIMALS</button>
+                <button class="sel-btn"        data-value="flags">🏳️ FLAGS</button>
+                <button class="sel-btn"        data-value="food">🍕 FOOD</button>
+                <button class="sel-btn"        data-value="signs">🚦 SIGNS</button>
+            </div>
+        </div>
+
+        <div class="select-group">
+            <div class="select-label">— DIFFICULTY —</div>
+            <div class="select-options diff-options" id="difficulty-select">
+                <button class="sel-btn active" data-value="easy">
+                    EASY<span class="sel-sub">5 × 4</span>
+                </button>
+                <button class="sel-btn" data-value="hard">
+                    HARD<span class="sel-sub">6 × 8</span>
+                </button>
+                <button class="sel-btn" data-value="impossible">
+                    ☠️ IMPOS.<span class="sel-sub">6 × 10</span>
+                </button>
+            </div>
+        </div>
+
+        <button class="btn btn-primary"   id="btn-play">▶ PLAY</button>
         <button class="btn btn-secondary" id="btn-records">🏆 RECORDS</button>
     </div>
 
@@ -32,6 +57,10 @@
             <div class="hud-item">
                 <div class="hud-label">MOVES</div>
                 <div class="hud-value" id="moves">0</div>
+            </div>
+            <div class="hud-item">
+                <div class="hud-label">PAIRS</div>
+                <div class="hud-value" id="pairs">0 / 0</div>
             </div>
         </div>
         <div id="board" class="board"></div>
@@ -59,13 +88,19 @@
                 <span class="stat-value bonus-value" id="final-bonus">+0</span>
             </div>
         </div>
-        <button class="btn btn-primary" id="btn-play-again">▶ PLAY AGAIN</button>
+        <button class="btn btn-primary"   id="btn-play-again">▶ PLAY AGAIN</button>
         <button class="btn btn-secondary" id="btn-win-records">🏆 RECORDS</button>
+        <button class="btn btn-secondary btn-small" id="btn-win-menu">← MENU</button>
     </div>
 
     <!-- Records Screen -->
     <div id="screen-records" class="screen">
         <div class="records-title">🏆 RECORDS</div>
+        <div class="records-filters" id="records-filters">
+            <button class="filter-btn active" data-diff="easy">EASY</button>
+            <button class="filter-btn" data-diff="hard">HARD</button>
+            <button class="filter-btn" data-diff="impossible">☠️ IMPOS.</button>
+        </div>
         <div id="records-list" class="records-list"></div>
         <button class="btn btn-secondary" id="btn-back">← BACK</button>
     </div>

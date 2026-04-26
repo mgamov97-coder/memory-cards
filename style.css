@@ -57,6 +57,103 @@ body {
     text-align: center;
 }
 
+/* ─── Selector groups ─── */
+.select-group {
+    width: 100%;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.select-label {
+    font-size: clamp(0.32rem, 1.2vw, 0.42rem);
+    color: #666;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+.select-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.diff-options {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.sel-btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(0.32rem, 1.3vw, 0.46rem);
+    padding: clamp(8px, 2vw, 12px) clamp(6px, 1.5vw, 10px);
+    background: var(--surface);
+    color: #777;
+    border: 2px solid #333;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 #000;
+    transition: all 0.08s;
+    text-align: center;
+    line-height: 1.8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.sel-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: 3px 3px 0 var(--shadow-accent);
+}
+
+.sel-btn:hover:not(.active) {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.sel-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: none !important;
+}
+
+.sel-sub {
+    font-size: clamp(0.28rem, 1vw, 0.38rem);
+    color: inherit;
+    opacity: 0.75;
+}
+
+/* ─── Records filters ─── */
+.records-filters {
+    display: flex;
+    gap: 8px;
+}
+
+.filter-btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(0.3rem, 1.2vw, 0.42rem);
+    padding: 8px 12px;
+    background: var(--surface);
+    color: #666;
+    border: 2px solid #333;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 #000;
+    transition: all 0.08s;
+}
+
+.filter-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: 3px 3px 0 var(--shadow-accent);
+}
+
+.filter-btn:hover:not(.active) {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
 /* ─── Buttons ─── */
 .btn {
     font-family: 'Press Start 2P', monospace;
@@ -215,6 +312,24 @@ body {
     animation: cardShake 0.42s ease;
 }
 
+/* Меньше шрифт на hard/impossible */
+.board[data-difficulty="hard"] .card-front,
+.board[data-difficulty="impossible"] .card-front {
+    font-size: clamp(0.9rem, 3.5vw, 1.6rem);
+}
+
+.board[data-difficulty="hard"] .card-back,
+.board[data-difficulty="impossible"] .card-back {
+    font-size: clamp(0.8rem, 3vw, 1.2rem);
+}
+
+/* Иконка темы в рекордах */
+.record-theme {
+    width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
 /* ─── Win screen ─── */
 .win-title {
     font-size: clamp(0.8rem, 4vw, 1.2rem);
@@ -294,10 +409,11 @@ body {
     border-bottom: none;
 }
 
-.record-rank  { color: var(--accent); width: 24px; flex-shrink: 0; }
+.record-rank  { color: var(--accent); width: 20px; flex-shrink: 0; }
+.record-theme { width: 18px; flex-shrink: 0; text-align: center; }
 .record-score { flex: 1; color: #ffd700; }
-.record-time  { color: #888; width: 52px; text-align: right; flex-shrink: 0; }
-.record-moves { color: #555; width: 52px; text-align: right; flex-shrink: 0; }
+.record-time  { color: #888; width: 48px; text-align: right; flex-shrink: 0; }
+.record-moves { color: #555; width: 48px; text-align: right; flex-shrink: 0; }
 
 .no-records {
     font-size: clamp(0.38rem, 1.5vw, 0.5rem);
